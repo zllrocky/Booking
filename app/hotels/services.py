@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import HTTPException
 
 from app.hotels.dao import HotelsDAO
@@ -16,8 +18,9 @@ async def get_hotel_info(hotel_id: int) -> SHotel:
     return current_hotel
 
 
-async def add_hotel(hotel_data: SHotelAdd) -> SHotel:
+async def add_hotel(hotel_data: SHotelAdd, user_id: UUID) -> SHotel:
     hotel_dict = hotel_data.model_dump()
+    hotel_dict["owner_id"] = user_id
     new_hotel = await HotelsDAO.add(**hotel_dict)
     if not new_hotel:
         raise HTTPException(status_code=500, detail='Internal Server Error')

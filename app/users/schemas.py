@@ -21,7 +21,7 @@ class SUserRead(BaseModel):
     id: UUID
     email: EmailStr
     is_active: bool
-    status: Role
+    role: Role
 
     model_config = ConfigDict(from_attributes=True)
 

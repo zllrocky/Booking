@@ -1,8 +1,8 @@
 from uuid import UUID
-
+from datetime import datetime
 from fastapi import HTTPException
 
-from app.booking.dao import BookingDAO
+from app.booking.dao import BookingDAO, BookingStatus
 from app.booking.schemas import SAddBooking, SBooking, SUpdateBooking
 from app.rooms.dao import RoomsDAO
 
@@ -59,7 +59,23 @@ async def patch_booking(booking_id: UUID, user_id: UUID, booking_data: SUpdateBo
     return update_booking
 
 
-async def delete_bookings(booking_id: UUID, user_id: UUID) -> None:
-    result = await BookingDAO.delete(booking_id=booking_id, user_id=user_id)
-    if not result:
+async def change_status_for_id (booking_id: UUID, user_id: UUID, new_status: BookingStatus) -> SBooking:
+    existing_booking = await BookingDAO.find_one_or_none(booking_id=booking_id, user_id=user_id)
+    if not existing_booking:
         raise HTTPException(status_code=404, detail='Booking not found')
+
+    if existing_booking.status == BookingStatus.CANCELLED:
+        raise HTTPException(status_code=400, detail='Booking is already cancelled')
+
+    if existing_booking.status == BookingStatus.CONFIRMED and new_status == BookingStatus.CANCELLED:
+        today = datetime.now().date()
+        time_left = existing_booking.date_from - today
+
+        if time_left.days <= 2:
+            raise HTTPException(status_code=400,
+                                detail='Bookings cannot be cancelled less than 2 days in advance')
+
+    result = await BookingDAO.update(filter_by={'booking_id': booking_id, 'user_id': user_id},
+                                     data={'status': new_status})
+    return result
+

@@ -1,3 +1,6 @@
+from uuid import UUID
+
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import JSONB
 from app.database import Base
@@ -8,6 +11,7 @@ class Hotels(Base):
     __tablename__ = 'hotels'
 
     hotel_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    owner_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     name: Mapped[str]
     location: Mapped[str]
     latitude: Mapped[float]

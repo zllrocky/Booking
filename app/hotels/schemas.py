@@ -1,7 +1,13 @@
+from uuid import UUID
+
 from pydantic import BaseModel
+
+from app.users.schemas import SUserRead
+
 
 class SHotel(BaseModel):
     hotel_id: int
+    owner_id: UUID
     name: str
     location: str
     latitude: float
@@ -29,3 +35,7 @@ class SHotelUpdate(BaseModel):
     rooms_quantity: int | None = None
     image_id: int | None = None
     services: list[str] | None = None
+
+
+class SHotelWithOwner(SHotel):
+    owner: SUserRead

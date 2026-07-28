@@ -15,7 +15,7 @@ router = APIRouter(prefix='/auth', tags=['Auth'])
 
 
 @router.post("/login", summary="[PUBLIC] User Authentication",
-             description='**Access:** Public (no authorization required).\n'
+             description='**Access:** Public (no authorization required).<br>'
                          'Authenticates a user and returns a JWT bearer token '
                          'used for accessing protected endpoints.')
 async def login_for_user(

@@ -26,3 +26,7 @@ class SAddBooking(BaseModel):
 class SUpdateBooking(BaseModel):
     date_from: date
     date_to: date
+
+
+class SBookingCancel(BaseModel):
+    status: BookingStatus = BookingStatus.CANCELLED

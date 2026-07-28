@@ -11,14 +11,14 @@ router = APIRouter(tags=['Rooms'])
 
 
 @router.get('/hotels/{hotel_id}/rooms', summary='[PUBLIC] Get all rooms for hotel',
-            description='**Access**: Public (no authorization required).\n'
+            description='**Access**: Public (no authorization required).<br>'
                         'Returns a list of all rooms for the specified hotel.')
 async def get_all_rooms_for_hotel(hotel_id: int) -> list[SRooms]:
     return await get_all_rooms(hotel_id=hotel_id)
 
 
 @router.get('/rooms/{room_id}', summary='[PUBLIC] Get room by ID',
-            description='**Access**: Public (no authorization required).\n'
+            description='**Access**: Public (no authorization required).<br>'
                         'Returns detailed information about a specific room by its UUID.')
 async def get_room(room_id: UUID) -> SRooms:
     return await get_room_for_id(room_id=room_id)
@@ -26,7 +26,7 @@ async def get_room(room_id: UUID) -> SRooms:
 
 @router.post('/hotels/{hotel_id}/rooms', status_code=201,
              summary='[ADMIN / OWNER] Add new room for hotel',
-             description=('**Access**: Administrators and Owners only.\n'
+             description=('**Access**: Administrators and Owners only.<br>'
                           'Creates a new room for the specified hotel.'))
 async def add_rooms_for_hotel(hotel_id: int, rooms_data: SRoomsAdd,
                               _: DependsAdminOrOwner) -> SRooms:
@@ -34,7 +34,7 @@ async def add_rooms_for_hotel(hotel_id: int, rooms_data: SRoomsAdd,
 
 
 @router.patch('/rooms/{room_id}', summary='[ADMIN / OWNER] Update room info',
-              description=('**Access:** Administrators and Owners only.\nPartial update'
+              description=('**Access:** Administrators and Owners only.<br>Partial update'
                            ' of room information. You can provide any combination of fields to update.'))
 async def update_rooms_info(room_id: UUID, rooms_data: SRoomsUpdate,
                             _: DependsAdminOrOwner) ->SRooms:
@@ -44,6 +44,6 @@ async def update_rooms_info(room_id: UUID, rooms_data: SRoomsUpdate,
 @router.delete('/rooms/{room_id}', status_code=204,
                summary='[ADMIN / OWNER] Delete room',
                description='**Access:** Administrators and Owners only.'
-                           '\nDeletes a specific room by its UUID.')
+                           '<br>Deletes a specific room by its UUID.')
 async def delete_room(room_id: UUID, _: DependsAdminOrOwner) -> None:
     await delete_room_for_id(room_id=room_id)
