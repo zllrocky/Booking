@@ -38,7 +38,7 @@ async def create_checkout_session(booking_id: UUID):
             'success_url': YOUR_DOMAIN + '/success.html',
             'metadata': {'booking_id': str(booking_id)},
             # Ссылка сгорит через 60 минут, если пользователь не оплатит
-            'expires_at': int(time.time()) + (60 * 60)
+            'expires_at': int(time.time()) + (30 * 60)
         })
         return checkout_session.url
     except Exception as e:

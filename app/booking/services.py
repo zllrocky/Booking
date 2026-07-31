@@ -2,6 +2,7 @@ from uuid import UUID
 from datetime import datetime
 from fastapi import HTTPException
 
+from app.tasks.tasks import cancel_unpaid_booking
 from app.booking.dao import BookingDAO, BookingStatus
 from app.booking.schemas import SAddBooking, SBooking, SUpdateBooking
 from app.rooms.dao import RoomsDAO
@@ -34,8 +35,10 @@ async def add_bookings(user_id: UUID, booking_data: SAddBooking) -> SBooking:
         raise HTTPException(status_code=409, detail='The room is already booked for these dates')
 
     total_cost = total_days * room.price
-    return await BookingDAO.add(user_id=user_id, **booking_dict,price=room.price,
+    new_booking = await BookingDAO.add(user_id=user_id, **booking_dict,price=room.price,
                                 total_days=total_days,  total_cost=total_cost)
+    cancel_unpaid_booking.apply_async(args=[new_booking.booking_id], countdown=30 * 60)
+    return new_booking
 
 
 async def patch_booking(booking_id: UUID, user_id: UUID, booking_data: SUpdateBooking) -> SBooking:

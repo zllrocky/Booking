@@ -1,6 +1,6 @@
 from uuid import UUID
 from decimal import Decimal
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import date
 
 from app.booking.models import BookingStatus
@@ -12,8 +12,8 @@ class SBooking(BaseModel):
     user_id: UUID
     date_from: date
     date_to: date
-    price: Decimal
-    total_cost: Decimal
+    price: Decimal = Field(examples=[0.00])
+    total_cost: Decimal = Field(examples=[0.00])
     total_days:int
     status: BookingStatus
 

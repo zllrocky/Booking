@@ -1,9 +1,9 @@
 from uuid import UUID, uuid4
-from datetime import date
+from datetime import date, datetime
 import enum
 from decimal import Decimal
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, func, Numeric, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import TYPE_CHECKING
 
@@ -30,10 +30,11 @@ class Bookings(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey('users.id'))
     date_from: Mapped[date]
     date_to: Mapped[date]
-    price: Mapped[Decimal]
-    total_cost: Mapped[Decimal]
+    price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    total_cost: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     total_days: Mapped[int]
     status: Mapped[BookingStatus] = mapped_column(default=BookingStatus.PENDING)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True) ,server_default=func.now())
 
     user: Mapped["Users"] = relationship(back_populates="bookings")
     room: Mapped["Rooms"] = relationship(back_populates="bookings")
