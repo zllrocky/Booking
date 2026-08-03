@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import EmailStr
 
 
 class Settings(BaseSettings):
@@ -23,6 +24,11 @@ class Settings(BaseSettings):
 
     REDIS_HOST: str
     REDIS_PORT: int
+
+    SMTP_USER: EmailStr
+    SMTP_HOST: str
+    SMTP_PORT: int
+    SMTP_PASS: str
 
     model_config = SettingsConfigDict(env_file=".env")
 
