@@ -41,6 +41,7 @@ async def get_booking_data_for_email(booking_id: UUID) -> dict:
         'total_days': booking.total_days
     }
 
+
 async def create_checkout_session(booking_id: UUID):
     # 1. Поиск брони в базе данных
     booking = await BookingDAO.find_one_or_none(booking_id=booking_id)

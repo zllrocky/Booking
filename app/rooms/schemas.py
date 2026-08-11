@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from pydantic import BaseModel, Field
 from uuid import UUID
 from decimal import Decimal
@@ -6,21 +8,23 @@ from decimal import Decimal
 class SRooms(BaseModel):
     room_id: UUID
     hotel_id: int
-    name: str
-    price: Decimal = Field(examples=[0.00])
-    quantity: int
-    facilities: list[str]
+    name: Annotated[str, Field(min_length=1, max_length=50, description='Room name')]
+    price: Annotated[Decimal, Field(ge=0, le=10000000, examples=[0.00], description='Room price for night')]
+    quantity: Annotated[int, Field(ge=0, le=10000, description='Number of available rooms')]
+    facilities: Annotated[list[str], Field(default_factory=list,
+                                  description="Description of what's included in the room")]
 
 
 class SRoomsAdd(BaseModel):
-    name: str
-    price: Decimal = Field(examples=[0.00])
-    quantity: int
-    facilities: list[str]
+    name: Annotated[str, Field(min_length=1, max_length=50, description='Add room name')]
+    price: Annotated[Decimal, Field(ge=0, le=10000000, examples=[0.00], description='Add room price for night')]
+    quantity: Annotated[int, Field(ge=0, le=10000, description='Add number of available rooms')]
+    facilities: Annotated[list[str], Field(default_factory=list,
+                                  description="Add a description of what is included in the room rate")]
 
 
 class SRoomsUpdate(BaseModel):
-    name: str | None = None
-    price: Decimal | None = Field(default=None, examples=[0.00])
-    quantity: int | None = None
-    facilities: list[str] | None = None
+    name: Annotated[str | None, Field(min_length=1, max_length=50, description='Add room name')] = None
+    price: Annotated[Decimal | None, Field(ge=0, le=10000000, examples=[0.00], description='Room price')] = None
+    quantity: Annotated[int | None, Field(ge=0, le=10000, description='Number of available rooms')] = None
+    facilities: Annotated[list[str] | None, Field(description="Description of what's included in the room" )] = None
