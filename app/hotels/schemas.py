@@ -24,7 +24,7 @@ class SHotelAdd(BaseModel):
     longitude: Annotated[float, Field(ge=-180.0, le=180.0, description='Longitude')]
     rooms_quantity: Annotated[int, Field(ge=0, le=10000, description='Add number of available rooms in hotel')]
     image_id: Annotated[int, Field(description="ID of the hotel's main photo (foreign key to the images table)")]
-    services: Annotated[list[str], Field(default_factory=list, description='Add services included')]
+    services: Annotated[list[str], Field(max_length=50, default_factory=list, description='Add services included')]
 
 
 class SHotelUpdate(BaseModel):
@@ -37,7 +37,7 @@ class SHotelUpdate(BaseModel):
     rooms_quantity: Annotated[int | None, Field(ge=0, le=10000,
                                        description='Number of available rooms in hotel')] = None
     image_id: Annotated[int | None, Field(description="ID of the hotel's main photo (foreign key to the images table)")] = None
-    services: Annotated[list[str] | None, Field(description='Services included')] = None
+    services: Annotated[list[str] | None, Field(max_length=50, description='Services included')] = None
 
 
 class SHotelWithOwner(SHotel):

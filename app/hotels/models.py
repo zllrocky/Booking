@@ -5,6 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import JSONB
 from app.database import Base
 from app.rooms.models import Rooms
+from app.users.models import Users
 
 
 class Hotels(Base):
@@ -20,4 +21,5 @@ class Hotels(Base):
     image_id: Mapped[int]
     services: Mapped[list[str]] = mapped_column(JSONB, nullable=True)
 
+    owner: Mapped["Users"] = relationship()
     rooms: Mapped[list["Rooms"]] = relationship(back_populates="hotel")

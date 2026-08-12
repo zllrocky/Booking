@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import EmailStr
-
+from pathlib import Path
 
 class Settings(BaseSettings):
     DB_HOST: str
@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     SMTP_PORT: int
     SMTP_PASS: str
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).parent / ".env"
+    )
 
 settings = Settings()
