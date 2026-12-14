@@ -47,7 +47,7 @@ Backend REST API for hotel and room reservations built as a personal learning pr
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/zllrocky/Booking.git](https://github.com/zllrocky/Booking.git)
+   git clone [https://github.com/zllrocky/Booking.git]
    cd Booking
    ```
 
