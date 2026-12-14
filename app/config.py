@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     SMTP_PASS: str
 
     model_config = SettingsConfigDict(
-        env_file=Path(__file__).parent / ".env"
+        env_file=Path(__file__).parent.parent / ".env"
     )
 
 settings = Settings()

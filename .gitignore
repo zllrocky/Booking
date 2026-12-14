@@ -1,11 +1,11 @@
 .venv/
+venv/
 .env
+.env.*
+!.env.example
 INFO/
 .idea/
 __pycache__/
-celerybeat-schedule.bak
-celerybeat-schedule.dat
-celerybeat-schedule.dir
+*.pyc
+celerybeat-schedule*
 sds/
-templates/
-pages/
